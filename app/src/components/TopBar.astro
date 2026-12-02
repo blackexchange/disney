@@ -1,0 +1,33 @@
+---
+import { pickFocusDate } from "../data/days";
+
+interface Props {
+  heading: string;
+}
+const { heading } = Astro.props;
+const focus = pickFocusDate();
+---
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="icon-btn" href="/" aria-label="Home" title="Home">⌂</a>
+    <h1>{heading}</h1>
+    <button
+      class="icon-btn"
+      type="button"
+      id="menu-btn"
+      aria-label="Menu"
+      aria-expanded="false"
+      aria-controls="menu-sheet">☰</button>
+  </div>
+</header>
+
+<div class="menu-sheet" id="menu-sheet">
+  <nav class="menu-panel" aria-label="Menu rápido">
+    <a href="/">Home</a>
+    <a href="/dias/">Todos os dias</a>
+    <a href={`/day/${focus}/`}>Dia foco</a>
+    <a href="/ops/">Voos & hotéis</a>
+    <a href="/print/">Imprimir</a>
+  </nav>
+</div>

@@ -1,0 +1,68 @@
+---
+import BaseLayout from "../components/BaseLayout.astro";
+import { days } from "../data/days";
+import { ops } from "../data/ops";
+import { trip, formatDateBr } from "../data/trip";
+---
+
+<BaseLayout title="Imprimir — Flórida Família" active="print" heading="Imprimir">
+  <p class="meta no-print">Use imprimir do navegador → PDF. Folha-mãe + cartões abaixo.</p>
+
+  <article class="ops-card">
+    <h3>{trip.title}</h3>
+    <p class="meta">
+      {trip.dateStart} → {trip.dateEnd} · {trip.travelers.join(", ")}
+    </p>
+    <div class="label">Hotéis</div>
+    <ul>
+      {
+        ops.hotels.map((h) => (
+          <li>
+            {h.name} ({h.checkIn}–{h.checkOut})
+          </li>
+        ))
+      }
+    </ul>
+    <div class="label">Voos</div>
+    <ul>
+      {
+        ops.flights.map((f) => (
+          <li>
+            {f.label}: {f.summary} · {f.when}
+          </li>
+        ))
+      }
+    </ul>
+    <div class="label">Lembretes</div>
+    <ul>
+      {ops.reminders.map((r) => <li>{r}</li>)}
+    </ul>
+  </article>
+
+  {
+    days.map((d) => (
+      <section class="print-day">
+        <strong>
+          {formatDateBr(d.date)} — {d.title}
+        </strong>
+        <div class="meta">{d.place}</div>
+        <div class="label">Must</div>
+        <ul>
+          {d.must.map((m) => (
+            <li>{m.title}</li>
+          ))}
+        </ul>
+        <div class="label">Blocos</div>
+        <ul>
+          {d.blocks.map((b) => (
+            <li>
+              {b.label} {b.startApprox}: {b.anchors.join(" · ")}
+            </li>
+          ))}
+        </ul>
+        <div class="label">Chuva</div>
+        <p>{d.rainPlan}</p>
+      </section>
+    ))
+  }
+</BaseLayout>

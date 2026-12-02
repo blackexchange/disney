@@ -1,0 +1,25 @@
+---
+import BaseLayout from "../components/BaseLayout.astro";
+import { days } from "../data/days";
+import { formatDateBr } from "../data/trip";
+---
+
+<BaseLayout title="Dias — Flórida Família" active="dias" heading="Dias">
+  <p class="meta">Toque no dia. Must ≤ 3 no Nível 1; detalhe em “Detalhe”.</p>
+  <div class="day-list" style="margin-top: 0.75rem">
+    {
+      days.map((d) => (
+        <a class="day-link" href={`/day/${d.date}/`}>
+          <i class={`strip ${d.statusColor}`} />
+          <div>
+            <strong>{d.title}</strong>
+            <div class="meta">
+              {formatDateBr(d.date)} · {d.place}
+            </div>
+          </div>
+          <span class="chip">{d.city}</span>
+        </a>
+      ))
+    }
+  </div>
+</BaseLayout>

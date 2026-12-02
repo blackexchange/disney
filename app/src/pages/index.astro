@@ -1,35 +1,66 @@
 ---
-import "../styles/global.css";
-import { days } from "../data/days";
+import BaseLayout from "../components/BaseLayout.astro";
+import { days, getDay, pickFocusDate } from "../data/days";
+import { trip, formatDateBr } from "../data/trip";
+
+const focusDate = pickFocusDate();
+const focus = getDay(focusDate)!;
+const upcoming = days.filter((d) => d.date >= focusDate).slice(0, 5);
 ---
 
-<html lang="pt-BR">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Flórida Família — Board</title>
-  </head>
-  <body>
-    <main>
-      <nav>
-        <strong>Board</strong>
-        <span class="meta">Nível 1 · seed local</span>
-      </nav>
-      <h1>Roteiro</h1>
-      <p class="meta">Toque no dia. Detalhe abre no card (Nível 2).</p>
-      <div class="day-list">
-        {
-          days.map((d) => (
-            <a href={`/day/${d.date}/`}>
-              <strong>{d.date}</strong> — {d.title}
-              <div class="meta">{d.place}</div>
-            </a>
-          ))
-        }
-      </div>
-      <p class="meta">
-        Cadastro/edição em produção: admin PocketBase (ver docs/DATA-CRUD.md).
-      </p>
-    </main>
-  </body>
-</html>
+<BaseLayout title={`${trip.title} — Board`} active="home" heading={trip.title}>
+  <section class="hero">
+    <p class="eyebrow">{trip.subtitle}</p>
+    <h2>
+      {focusDate < trip.dateStart
+        ? "Antes da viagem"
+        : focusDate > trip.dateEnd
+          ? "Viagem encerrada"
+          : "Dia foco"}
+    </h2>
+    <p>
+      {formatDateBr(focus.date)} · {focus.title}
+    </p>
+  </section>
+
+  <div class="quick-grid no-print">
+    <a class="quick-btn" href={`/day/${focus.date}/`}>
+      Abrir dia foco
+      <small>{focus.title}</small>
+    </a>
+    <a class="quick-btn" href="/dias/">
+      Calendário
+      <small>{days.length} dias</small>
+    </a>
+    <a class="quick-btn" href="/ops/">
+      Voos & hotéis
+      <small>Ops</small>
+    </a>
+    <a class="quick-btn" href="/print/">
+      Imprimir
+      <small>Folha + cartões</small>
+    </a>
+  </div>
+
+  <p class="meta">
+    {trip.travelers.join(" · ")} · {trip.tickets.disney} · {trip.tickets.universal}
+  </p>
+
+  <h3 class="section-title">Próximos</h3>
+  <div class="day-list">
+    {
+      upcoming.map((d) => (
+        <a class="day-link" href={`/day/${d.date}/`}>
+          <i class={`strip ${d.statusColor}`} />
+          <div>
+            <strong>{d.title}</strong>
+            <div class="meta">
+              {formatDateBr(d.date)} · {d.place}
+            </div>
+          </div>
+          <span class="chip">{d.must.length} must</span>
+        </a>
+      ))
+    }
+  </div>
+</BaseLayout>
