@@ -476,3 +476,78 @@ details summary {
 .hero-weather .wx-ico {
   color: #ffe08a;
 }
+
+.list-tabs {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin: 0.75rem 0 0.25rem;
+}
+
+.list-tabs a {
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.4rem 0.7rem;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--teal-dark);
+}
+
+.check-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.35rem 0 0;
+}
+
+.check-list li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.55rem;
+  align-items: start;
+  padding: 0.45rem 0;
+  border-top: 1px dashed var(--line);
+}
+
+.check-list li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.prio {
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 0.2rem 0.4rem;
+  border-radius: 6px;
+  background: var(--sand);
+  color: var(--ink);
+}
+
+.prio.must {
+  background: #d9eef2;
+  color: var(--teal-dark);
+}
+
+.link-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.35rem 0 0;
+}
+
+.link-list li {
+  padding: 0.45rem 0;
+  border-top: 1px dashed var(--line);
+}
+
+.link-list li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.link-list a {
+  font-weight: 700;
+  text-decoration: none;
+}

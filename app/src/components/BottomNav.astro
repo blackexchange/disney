@@ -1,6 +1,6 @@
 ---
 interface Props {
-  active: "home" | "dias" | "ops" | "print";
+  active: "home" | "dias" | "listas" | "ops" | "print";
 }
 const { active } = Astro.props;
 ---
@@ -15,13 +15,13 @@ const { active } = Astro.props;
       <span>▦</span>
       Dias
     </a>
+    <a class={`nav-item ${active === "listas" ? "active" : ""}`} href="/listas/">
+      <span>✓</span>
+      Listas
+    </a>
     <a class={`nav-item ${active === "ops" ? "active" : ""}`} href="/ops/">
       <span>✈</span>
       Ops
-    </a>
-    <a class={`nav-item ${active === "print" ? "active" : ""}`} href="/print/">
-      <span>⎙</span>
-      Print
     </a>
   </div>
 </nav>

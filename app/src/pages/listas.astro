@@ -1,0 +1,94 @@
+---
+import BaseLayout from "../components/BaseLayout.astro";
+import { shopping, places, links } from "../data/lists";
+---
+
+<BaseLayout title="Listas — Flórida Família" active="listas" heading="Listas">
+  <p class="meta">
+    Compras · Locais · Links. Editar em <code>src/data/lists.ts</code> + rebuild.
+  </p>
+
+  <nav class="list-tabs no-print" aria-label="Seções da lista">
+    <a href="#compras">Compras</a>
+    <a href="#locais">Locais</a>
+    <a href="#links">Links</a>
+  </nav>
+
+  <section id="compras">
+    <h3 class="section-title">Compras & packing</h3>
+    {
+      shopping.map((g) => (
+        <article class="ops-card">
+          <h3>{g.group}</h3>
+          <ul class="check-list">
+            {g.items.map((it) => (
+              <li>
+                <span class={`prio ${it.priority || "nice"}`}>
+                  {it.priority === "must" ? "Must" : "Se der"}
+                </span>
+                <div>
+                  <strong>{it.title}</strong>
+                  {it.where && <div class="meta">{it.where}</div>}
+                  {it.note && <div class="meta">{it.note}</div>}
+                  {it.url && (
+                    <a class="meta" href={it.url} target="_blank" rel="noopener">
+                      Abrir link
+                    </a>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))
+    }
+  </section>
+
+  <section id="locais">
+    <h3 class="section-title">Locais</h3>
+    {
+      places.map((g) => (
+        <article class="ops-card">
+          <h3>{g.group}</h3>
+          <ul class="check-list">
+            {g.items.map((it) => (
+              <li>
+                <span class={`prio ${it.priority || "nice"}`}>
+                  {it.priority === "must" ? "Must" : "Se der"}
+                </span>
+                <div>
+                  <strong>{it.title}</strong>
+                  {it.where && <div class="meta">{it.where}</div>}
+                  {it.note && <div class="meta">{it.note}</div>}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))
+    }
+  </section>
+
+  <section id="links">
+    <h3 class="section-title">URLs importantes</h3>
+    {
+      [...new Set(links.map((l) => l.group))].map((group) => (
+        <article class="ops-card">
+          <h3>{group}</h3>
+          <ul class="link-list">
+            {links
+              .filter((l) => l.group === group)
+              .map((l) => (
+                <li>
+                  <a href={l.url} target="_blank" rel="noopener">
+                    {l.title}
+                  </a>
+                  {l.note && <div class="meta">{l.note}</div>}
+                </li>
+              ))}
+          </ul>
+        </article>
+      ))
+    }
+  </section>
+</BaseLayout>

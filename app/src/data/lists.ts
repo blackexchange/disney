@@ -1,0 +1,153 @@
+export type ListItem = {
+  id: string;
+  title: string;
+  note?: string;
+  where?: string;
+  url?: string;
+  priority?: "must" | "nice";
+  done?: boolean;
+};
+
+export type LinkItem = {
+  id: string;
+  title: string;
+  url: string;
+  group: string;
+  note?: string;
+};
+
+/** Compras / packing — editar aqui (estático). */
+export const shopping: { group: string; items: ListItem[] }[] = [
+  {
+    group: "Antes de viajar (BR)",
+    items: [
+      { id: "s1", title: "Documentos (passaportes)", priority: "must" },
+      { id: "s2", title: "Cartões + dólar emergência", priority: "must" },
+      { id: "s3", title: "Adaptador tomada EUA", priority: "must" },
+      { id: "s4", title: "Remédios / protetor / remédio enjoo", priority: "must" },
+      { id: "s5", title: "Roupa parque + casaco leve (noite fria Orlando)", priority: "must" },
+      { id: "s6", title: "Power bank + fones", priority: "nice" },
+    ],
+  },
+  {
+    group: "Compras EUA (exemplo)",
+    items: [
+      {
+        id: "s7",
+        title: "Lista outlet (sapatos / kids / eletrônicos)",
+        where: "Orlando Premium Outlets / International",
+        priority: "nice",
+        note: "1 saída longa no máx. em dia de folga",
+      },
+      {
+        id: "s8",
+        title: "Encomendas / pacotes (ex. AirPods, perfume)",
+        where: "Serviço tipo 5-STAR (avaliar contrato)",
+        priority: "nice",
+        note: "Cobrança por caixa+peso; prazo ~30 dias armazenagem",
+      },
+      {
+        id: "s9",
+        title: "Snacks / água no hotel (Walmart / Target)",
+        priority: "must",
+      },
+    ],
+  },
+  {
+    group: "Volta",
+    items: [
+      {
+        id: "s10",
+        title: "Pré-pagar mala Copa (Basic)",
+        priority: "must",
+        note: "Web Check-in ~72h antes",
+        url: "https://www.copaair.com/",
+      },
+      { id: "s11", title: "Espaço mala mão 10 kg + pessoal", priority: "must" },
+    ],
+  },
+];
+
+/** Locais — must vs se der. */
+export const places: { group: string; items: ListItem[] }[] = [
+  {
+    group: "Parques (já no calendário)",
+    items: [
+      { id: "p1", title: "Magic Kingdom", where: "25/01", priority: "must" },
+      { id: "p2", title: "Hollywood Studios", where: "27/01", priority: "must" },
+      { id: "p3", title: "Animal Kingdom", where: "29/01", priority: "must" },
+      { id: "p4", title: "Universal Park-to-Park", where: "31/01 e 03/02", priority: "must" },
+      { id: "p5", title: "Epic Universe", where: "02/02", priority: "must" },
+    ],
+  },
+  {
+    group: "Miami",
+    items: [
+      { id: "p6", title: "Praia / área Collins", priority: "must", note: "Ritmo leve pós-voo" },
+      { id: "p7", title: "Lincoln Road / caminhada", priority: "nice" },
+      { id: "p8", title: "Wynwood / vista baía", priority: "nice" },
+    ],
+  },
+  {
+    group: "Orlando (fora do parque)",
+    items: [
+      { id: "p9", title: "Outlet (1 meia-tarde)", priority: "nice", where: "Dia de folga" },
+      { id: "p10", title: "Piscina hotel (recuperação)", priority: "must" },
+    ],
+  },
+];
+
+/** URLs importantes — oficiais / do board. */
+export const links: LinkItem[] = [
+  {
+    id: "l1",
+    title: "Este board",
+    url: "https://florida-familia-board-roteiro-familiar-miami-2udstmz456.openbot.site/",
+    group: "Viagem",
+  },
+  {
+    id: "l2",
+    title: "Copa My Trips",
+    url: "https://mytrips.copaair.com/",
+    group: "Voos",
+    note: "PNR volta A4UBE5",
+  },
+  {
+    id: "l3",
+    title: "Copa Check-in / bagagem",
+    url: "https://www.copaair.com/",
+    group: "Voos",
+  },
+  {
+    id: "l4",
+    title: "Smiles",
+    url: "https://www.smiles.com.br/",
+    group: "Voos",
+    note: "Ida ASF0EZ / CDXUI5",
+  },
+  {
+    id: "l5",
+    title: "My Disney Experience",
+    url: "https://disneyworld.disney.go.com/login/",
+    group: "Parques",
+  },
+  {
+    id: "l6",
+    title: "Universal Orlando",
+    url: "https://www.universalorlando.com/",
+    group: "Parques",
+  },
+  {
+    id: "l7",
+    title: "Alamo",
+    url: "https://www.alamo.com/",
+    group: "Carro",
+    note: "Retirada MIA",
+  },
+  {
+    id: "l8",
+    title: "Google Maps",
+    url: "https://maps.google.com/",
+    group: "Mapas",
+  },
+];
