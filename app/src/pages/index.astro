@@ -2,7 +2,8 @@
 import BaseLayout from "../components/BaseLayout.astro";
 import { days, getDay, pickFocusDate } from "../data/days";
 import { trip, formatDateBr } from "../data/trip";
-import { weatherFor, weatherLine } from "../data/weather";
+import { weatherFor } from "../data/weather";
+import WeatherBadge from "../components/WeatherBadge.astro";
 
 const focusDate = pickFocusDate();
 const focus = getDay(focusDate)!;
@@ -23,9 +24,9 @@ const upcoming = days.filter((d) => d.date >= focusDate).slice(0, 5);
     <p>
       {formatDateBr(focus.date)} · {focus.title}
     </p>
-    <p style="margin-top:0.45rem;opacity:0.95;font-size:0.85rem">
-      Clima típico: {weatherLine(focusWeather)}
-    </p>
+    <div class="hero-weather">
+      <WeatherBadge weather={focusWeather} compact />
+    </div>
   </section>
 
   <div class="quick-grid no-print">
@@ -64,7 +65,7 @@ const upcoming = days.filter((d) => d.date >= focusDate).slice(0, 5);
               <div class="meta">
                 {formatDateBr(d.date)} · {d.place}
               </div>
-              <div class="weather-inline">{weatherLine(w)}</div>
+              <WeatherBadge weather={w} compact />
             </div>
             <span class="chip">{d.must.length} must</span>
           </a>

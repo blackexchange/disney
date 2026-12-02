@@ -3,7 +3,7 @@ import BaseLayout from "../components/BaseLayout.astro";
 import { days } from "../data/days";
 import { ops } from "../data/ops";
 import { trip, formatDateBr } from "../data/trip";
-import { weatherFor, weatherLine } from "../data/weather";
+import { weatherFor, weatherLine, weatherIconLabel } from "../data/weather";
 ---
 
 <BaseLayout title="Imprimir — Flórida Família" active="print" heading="Imprimir">
@@ -47,7 +47,10 @@ import { weatherFor, weatherLine } from "../data/weather";
           {formatDateBr(d.date)} — {d.title}
         </strong>
         <div class="meta">{d.place}</div>
-        <div class="meta">Clima típico: {weatherLine(weatherFor(d.date, d.city))}</div>
+        <div class="meta">
+          Clima: {weatherIconLabel(weatherFor(d.date, d.city).icon)} ·{" "}
+          {weatherLine(weatherFor(d.date, d.city))}
+        </div>
         <div class="label">Must</div>
         <ul>
           {d.must.map((m) => (

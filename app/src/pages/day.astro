@@ -1,24 +1,37 @@
 ---
 import BaseLayout from "../components/BaseLayout.astro";
 import { days } from "../data/days";
-import { weatherFor } from "../data/weather";
+import {
+  weatherFor,
+  weatherIconSvg,
+  weatherIconLabel,
+} from "../data/weather";
 
-const payload = days.map((d) => ({
-  ...d,
-  weather: weatherFor(d.date, d.city),
-}));
+const payload = days.map((d) => {
+  const w = weatherFor(d.date, d.city);
+  return {
+    ...d,
+    weather: {
+      ...w,
+      iconSvg: weatherIconSvg(w.icon, 40),
+      iconName: weatherIconLabel(w.icon),
+    },
+  };
+});
 ---
 
 <BaseLayout title="Dia — Flórida Família" active="dias" heading="Dia">
-  <div id="day-root" data-days={JSON.stringify(payload)}>
+  <script id="days-json" type="application/json" set:html={JSON.stringify(payload)} />
+  <div id="day-root">
     <p class="meta">Carregando…</p>
   </div>
 </BaseLayout>
 
 <script>
   const root = document.getElementById("day-root");
-  if (root) {
-    const days = JSON.parse(root.dataset.days || "[]");
+  const raw = document.getElementById("days-json");
+  if (root && raw) {
+    const days = JSON.parse(raw.textContent || "[]");
     const params = new URLSearchParams(location.search);
     const date = params.get("d") || days[0]?.date;
     const idx = days.findIndex((d) => d.date === date);
@@ -81,8 +94,13 @@ const payload = days.map((d) => ({
           <h2>${day.title}</h2>
           <p class="meta">${fmt(day.date)} · ${day.place}</p>
           <div class="weather-box" role="note">
-            <div class="weather-main">${w.highC}° / ${w.lowC}°C</div>
-            <div class="weather-sub">${w.label} · chuva ~${w.rainChancePct}%</div>
+            <div class="weather-row">
+              <span class="wx-ico wx-ico-lg" aria-label="${w.iconName}">${w.iconSvg}</span>
+              <div>
+                <div class="weather-main">${w.highC}° / ${w.lowC}°C</div>
+                <div class="weather-sub">${w.iconName} · ${w.label} · chuva ~${w.rainChancePct}%</div>
+              </div>
+            </div>
             <div class="weather-tip">${w.tip}</div>
             <div class="weather-src">Média climática ${w.source} (não é previsão do dia)</div>
           </div>

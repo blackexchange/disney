@@ -1,13 +1,14 @@
 ---
 import BaseLayout from "../components/BaseLayout.astro";
+import WeatherBadge from "../components/WeatherBadge.astro";
 import { days } from "../data/days";
 import { formatDateBr } from "../data/trip";
-import { weatherFor, weatherLine } from "../data/weather";
+import { weatherFor } from "../data/weather";
 ---
 
 <BaseLayout title="Dias — Flórida Família" active="dias" heading="Dias">
   <p class="meta">
-    Clima = média NOAA (típico jan/fev). Previsão do dia só perto da data.
+    Ícones = clima típico NOAA (sol / nuvem / chuva). Previsão do dia só perto da data.
   </p>
   <div class="day-list" style="margin-top: 0.75rem">
     {
@@ -21,7 +22,7 @@ import { weatherFor, weatherLine } from "../data/weather";
               <div class="meta">
                 {formatDateBr(d.date)} · {d.place}
               </div>
-              <div class="weather-inline">{weatherLine(w)}</div>
+              <WeatherBadge weather={w} compact />
             </div>
             <span class="chip">{d.city}</span>
           </a>

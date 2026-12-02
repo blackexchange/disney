@@ -1,0 +1,39 @@
+---
+import {
+  weatherIconSvg,
+  weatherIconLabel,
+  weatherLine,
+  type WeatherSnap,
+} from "../data/weather";
+
+interface Props {
+  weather: WeatherSnap;
+  compact?: boolean;
+}
+const { weather: w, compact = false } = Astro.props;
+---
+
+{
+  compact ? (
+    <div class="weather-inline" title={weatherIconLabel(w.icon)}>
+      <span class="wx-ico" set:html={weatherIconSvg(w.icon, 18)} />
+      <span>{weatherLine(w)}</span>
+    </div>
+  ) : (
+    <div class="weather-box" role="note">
+      <div class="weather-row">
+        <span class="wx-ico wx-ico-lg" set:html={weatherIconSvg(w.icon, 40)} />
+        <div>
+          <div class="weather-main">
+            {w.highC}° / {w.lowC}°C
+          </div>
+          <div class="weather-sub">
+            {weatherIconLabel(w.icon)} · {w.label} · chuva ~{w.rainChancePct}%
+          </div>
+        </div>
+      </div>
+      <div class="weather-tip">{w.tip}</div>
+      <div class="weather-src">Média climática {w.source} (não é previsão do dia)</div>
+    </div>
+  )
+}

@@ -412,6 +412,26 @@ details summary {
   border: 1px solid var(--line);
 }
 
+.weather-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.wx-ico {
+  display: inline-flex;
+  color: var(--teal-dark);
+  flex-shrink: 0;
+}
+
+.wx-ico-lg {
+  color: #c98912;
+}
+
+.wx-ico svg {
+  display: block;
+}
+
 .weather-main {
   font-size: 1.25rem;
   font-weight: 700;
@@ -436,8 +456,23 @@ details summary {
 }
 
 .weather-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
   font-size: 0.78rem;
   color: var(--teal-dark);
   font-weight: 600;
-  margin-top: 0.2rem;
+  margin-top: 0.25rem;
+}
+
+.hero-weather {
+  margin-top: 0.55rem;
+}
+
+.hero-weather .weather-inline {
+  color: #f5fffe;
+}
+
+.hero-weather .wx-ico {
+  color: #ffe08a;
 }
