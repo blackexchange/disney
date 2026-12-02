@@ -1,10 +1,16 @@
 ---
 import BaseLayout from "../components/BaseLayout.astro";
 import { days } from "../data/days";
+import { weatherFor } from "../data/weather";
+
+const payload = days.map((d) => ({
+  ...d,
+  weather: weatherFor(d.date, d.city),
+}));
 ---
 
 <BaseLayout title="Dia — Flórida Família" active="dias" heading="Dia">
-  <div id="day-root" data-days={JSON.stringify(days)} data-format="br">
+  <div id="day-root" data-days={JSON.stringify(payload)}>
     <p class="meta">Carregando…</p>
   </div>
 </BaseLayout>
@@ -33,6 +39,7 @@ import { days } from "../data/days";
       root.innerHTML = `<p class="meta">Dia não encontrado. <a href="/dias/">Ver lista</a></p>`;
     } else {
       document.title = `${day.title} — ${day.date}`;
+      const w = day.weather;
       const nav = `
         <div class="quick-grid no-print" style="grid-template-columns:1fr 1fr;margin-top:0">
           ${prev ? `<a class="quick-btn" href="/day/?d=${prev.date}">← Anterior<small>${prev.title}</small></a>` : "<span></span>"}
@@ -73,12 +80,18 @@ import { days } from "../data/days";
         <article class="day-card ${day.statusColor}">
           <h2>${day.title}</h2>
           <p class="meta">${fmt(day.date)} · ${day.place}</p>
+          <div class="weather-box" role="note">
+            <div class="weather-main">${w.highC}° / ${w.lowC}°C</div>
+            <div class="weather-sub">${w.label} · chuva ~${w.rainChancePct}%</div>
+            <div class="weather-tip">${w.tip}</div>
+            <div class="weather-src">Média climática ${w.source} (não é previsão do dia)</div>
+          </div>
           ${blocks}
           <div class="label">Logística</div>
           <ul>${day.logistics.map((l) => `<li>${l}</li>`).join("")}</ul>
           <div class="label">Energia</div>
           <ul>${day.energy.map((e) => `<li>${e}</li>`).join("")}</ul>
-          <div class="label">Chuva</div>
+          <div class="label">Plano chuva</div>
           <p>${day.rainPlan}</p>
         </article>`;
     }

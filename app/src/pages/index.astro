@@ -2,9 +2,11 @@
 import BaseLayout from "../components/BaseLayout.astro";
 import { days, getDay, pickFocusDate } from "../data/days";
 import { trip, formatDateBr } from "../data/trip";
+import { weatherFor, weatherLine } from "../data/weather";
 
 const focusDate = pickFocusDate();
 const focus = getDay(focusDate)!;
+const focusWeather = weatherFor(focus.date, focus.city);
 const upcoming = days.filter((d) => d.date >= focusDate).slice(0, 5);
 ---
 
@@ -20,6 +22,9 @@ const upcoming = days.filter((d) => d.date >= focusDate).slice(0, 5);
     </h2>
     <p>
       {formatDateBr(focus.date)} · {focus.title}
+    </p>
+    <p style="margin-top:0.45rem;opacity:0.95;font-size:0.85rem">
+      Clima típico: {weatherLine(focusWeather)}
     </p>
   </section>
 
@@ -49,18 +54,22 @@ const upcoming = days.filter((d) => d.date >= focusDate).slice(0, 5);
   <h3 class="section-title">Próximos</h3>
   <div class="day-list">
     {
-      upcoming.map((d) => (
-        <a class="day-link" href={`/day/?d=${d.date}`}>
-          <i class={`strip ${d.statusColor}`} />
-          <div>
-            <strong>{d.title}</strong>
-            <div class="meta">
-              {formatDateBr(d.date)} · {d.place}
+      upcoming.map((d) => {
+        const w = weatherFor(d.date, d.city);
+        return (
+          <a class="day-link" href={`/day/?d=${d.date}`}>
+            <i class={`strip ${d.statusColor}`} />
+            <div>
+              <strong>{d.title}</strong>
+              <div class="meta">
+                {formatDateBr(d.date)} · {d.place}
+              </div>
+              <div class="weather-inline">{weatherLine(w)}</div>
             </div>
-          </div>
-          <span class="chip">{d.must.length} must</span>
-        </a>
-      ))
+            <span class="chip">{d.must.length} must</span>
+          </a>
+        );
+      })
     }
   </div>
 </BaseLayout>
