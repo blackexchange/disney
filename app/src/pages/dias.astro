@@ -9,7 +9,7 @@ import { formatDateBr } from "../data/trip";
   <div class="day-list" style="margin-top: 0.75rem">
     {
       days.map((d) => (
-        <a class="day-link" href={`/day/${d.date}/`}>
+        <a class="day-link" href={`/day/?d=${d.date}`}>
           <i class={`strip ${d.statusColor}`} />
           <div>
             <strong>{d.title}</strong>

@@ -24,7 +24,7 @@ const upcoming = days.filter((d) => d.date >= focusDate).slice(0, 5);
   </section>
 
   <div class="quick-grid no-print">
-    <a class="quick-btn" href={`/day/${focus.date}/`}>
+    <a class="quick-btn" href={`/day/?d=${focus.date}`}>
       Abrir dia foco
       <small>{focus.title}</small>
     </a>
@@ -50,7 +50,7 @@ const upcoming = days.filter((d) => d.date >= focusDate).slice(0, 5);
   <div class="day-list">
     {
       upcoming.map((d) => (
-        <a class="day-link" href={`/day/${d.date}/`}>
+        <a class="day-link" href={`/day/?d=${d.date}`}>
           <i class={`strip ${d.statusColor}`} />
           <div>
             <strong>{d.title}</strong>
