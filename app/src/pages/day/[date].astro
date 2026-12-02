@@ -1,0 +1,95 @@
+---
+import "../../styles/global.css";
+import { days, getDay } from "../../data/days";
+
+export function getStaticPaths() {
+  return days.map((d) => ({ params: { date: d.date } }));
+}
+
+const { date } = Astro.params;
+const day = getDay(date!);
+if (!day) {
+  return Astro.redirect("/");
+}
+---
+
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{day.title} — {day.date}</title>
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a href="/">← Dias</a>
+      </nav>
+      <article class={`day-card ${day.statusColor}`}>
+        <h1>{day.title}</h1>
+        <p class="meta">{day.date} · {day.place}</p>
+
+        {
+          day.blocks.map((b) => {
+            const mustHere = day.must.filter((m) => m.blockId === b.id);
+            const optHere = day.optional.filter((m) => m.blockId === b.id);
+            return (
+              <section class="block">
+                <h2>
+                  {b.label} · {b.startApprox}
+                </h2>
+                <ul>
+                  {b.anchors.map((a) => (
+                    <li>{a}</li>
+                  ))}
+                </ul>
+                {mustHere.length > 0 && (
+                  <>
+                    <div class="section-label">Must</div>
+                    <ul class="must">
+                      {mustHere.map((m) => (
+                        <li>
+                          {m.title}
+                          {m.detail && (
+                            <details>
+                              <summary>Detalhe</summary>
+                              {m.detail}
+                            </details>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+                {optHere.length > 0 && (
+                  <>
+                    <div class="section-label">Se der</div>
+                    <ul>
+                      {optHere.map((m) => (
+                        <li>{m.title}</li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+              </section>
+            );
+          })
+        }
+
+        <div class="section-label">Logística</div>
+        <ul>
+          {day.logistics.map((l) => (
+            <li>{l}</li>
+          ))}
+        </ul>
+        <div class="section-label">Energia</div>
+        <ul>
+          {day.energy.map((e) => (
+            <li>{e}</li>
+          ))}
+        </ul>
+        <div class="section-label">Chuva</div>
+        <p>{day.rainPlan}</p>
+      </article>
+    </main>
+  </body>
+</html>
