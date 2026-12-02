@@ -1,98 +1,79 @@
 # Arquitetura e stack (Hetzner, baixo recurso)
 
-## Recomendação
+## Recomendação (com cadastro/edição)
 
-**Astro (SSG) + conteúdo JSON/Markdown + nginx no Hetzner.**
+**Astro (front estático) + PocketBase (SQLite + admin + API) no Hetzner.**
 
 | Camada | Escolha | Motivo |
 |--------|---------|--------|
-| UI / páginas | Astro 5.x (output `static`) | Gera HTML; JS só onde precisar; fácil na IDE |
-| Estilo | CSS nativo + variáveis; sem Tailwind obrigatório | Menos build noise; print simples |
-| Interação leve | JS vanilla ou Alpine (ilha mínima) | Progressive disclosure sem React runtime |
-| Dados v1 | `content/*.json` + opcional `.md` | Git = CMS; diffável; sem DB |
-| Runtime server | **nginx** (ou Caddy) servindo `dist/` | ~10–40 MB RAM |
-| Deploy | `rsync`/`scp` do `dist/` | Sem Docker necessário |
-| VPS | Hetzner CX22 / CAX11 ou menor | Mais que suficiente para estático |
+| UI pública | Astro build → arquivos em `pb_public/` | Leve no celular; print CSS |
+| Interação | JS mínimo (fetch API, abrir Nível 2) | Progressive disclosure |
+| Dados + CRUD | **PocketBase** + SQLite | Cadastro/edição sem app CMS custom |
+| Admin | PocketBase `/_/` | Novos dias, must, hotéis, lembretes |
+| Runtime server | 1 processo PocketBase (nginx/Caddy opcional na frente) | Pouca RAM |
+| VPS | Hetzner CX22 / CAX11 ou Contabo equivalente | Mais que suficiente |
+
+Detalhe de dados/CRUD: [`DATA-CRUD.md`](DATA-CRUD.md).
+
+### Modo só leitura (sem edição web)
+
+Se ninguém for cadastrar pelo browser: Astro SSG + JSON no git + nginx puro. Mais simples, mas **cada mudança = commit + build + deploy**. Com o pedido de cadastros/edição, o padrão passa a ser PocketBase.
 
 ### Por que não outras stacks
 
 | Stack | Veredito |
 |-------|----------|
-| **Trello** | Bom pré-viagem; ruim como roteiro do dia + impressão |
-| Next.js / Nuxt SSR | Node sempre ligado; mais RAM/CPU; overkill |
-| Nest/Laravel + Postgres | Desnecessário para conteúdo quase estático |
-| React SPA puro | SEO/print piores; mais JS no celular |
-| WordPress | Pesado e frágil num VPS mínimo |
-| PocketBase / SQLite API | Só se v2 precisar de edição web autenticada |
-| Docker Compose full | Complexidade e RAM à toa na v1 |
+| **Trello** | Pré-viagem ok; ruim no parque + impressão |
+| Next.js / Nuxt SSR | Node sempre ligado; mais RAM |
+| Nest/Laravel + Postgres | Overkill para roteiro familiar |
+| WordPress | Pesado |
+| Só JSON no git | Sem CRUD web |
+| Docker Compose “full” | Complexidade à toa na v1 |
 
 ### “Mais fácil” na outra IDE
 
-Astro: TypeScript opcional, pastas claras (`src/pages`, `content/`), preview `astro dev`, um comando `astro build`. Documentação boa. Um dev júnior/sênior sobe em horas, não semanas.
+1. Subir PocketBase, criar collections (schema em `DATA-MODEL.md` / `DATA-CRUD.md`).
+2. Astro consome `PUBLIC_PB_URL`.
+3. Admin no celular para editar o dia.
 
 ### “Menos recurso” no Hetzner
 
-- **Build** no PC/CI; VPS **não** compila.
-- Processo em produção: só nginx.
-- Sem JVM, sem Node daemon, sem Redis.
-- Opcional: Cloudflare/tunnel na frente; ainda assim origem pode ser micro-VPS.
-
-Estimativa ordem de grandeza (não benchmark medido aqui): estático nginx idle ≪ 100 MB; Node SSR costuma ir a centenas de MB.
+- Sem Postgres, Redis, JVM, Node daemon.
+- Um binário + arquivo SQLite.
+- Front é HTML/CSS/JS estático.
 
 ## Topologia
 
 ```mermaid
 flowchart LR
-  author[Autor na IDE] --> content[content JSON/MD]
-  content --> build[astro build]
-  build --> dist[dist/]
-  dist -->|rsync| vps[Hetzner nginx]
-  family[Família mobile/print] --> vps
+  admin[Admin PocketBase] --> pb[(SQLite pb_data)]
+  family[Família mobile] --> front[Astro estático]
+  front --> api[PocketBase API]
+  api --> pb
+  print[Impressão /print] --> front
 ```
 
 ## Estrutura de pastas sugerida
 
 ```
 /
-  content/
-    trip.json          # meta da viagem
-    days/
-      2027-01-25.json
-    ops.json           # voos/hotéis sem secrets
-  public/
-    print.css          # se separado
-  src/
-    pages/
-      index.astro
-      day/[date].astro
-      ops.astro
-      print.astro
-    components/
-      DayCard.astro
-      TimeBlock.astro
-      MustList.astro
-      DetailPanel.astro
-    layouts/
-      Base.astro
+  content/                 # seed opcional (JSON) → import PocketBase
+  src/                     # Astro
+  pb_schema/               # export schema PocketBase (versionado)
   deploy/
     nginx.conf
-    rsync.example.sh
-  docs/                # esta especificação
+    pocketbase.service     # systemd
+  docs/
 ```
 
-## Segurança e privacidade
+## Segurança
 
-- `.gitignore`: `.env`, `content/private/**`
-- Ops públicos: nomes de hotel/voo ok; **não** versionar PNR, cartão, passaporte, e-mail completo se o site for compartilhado.
-- Se precisar de dados sensíveis no celular: PDF local ou basic auth no nginx (htpasswd) — documentar em deploy.
-
-## Evolução (v1.1+)
-
-1. PWA cache (Workbox mínimo).
-2. `?date=` + “Hoje” automático.
-3. Se edição no browser for obrigatória: **PocketBase** (binário único) atrás de auth — ainda leve no Hetzner; Astro continua SSG ou passa a buscar JSON na build.
+- Admin PocketBase com senha forte; não expor setup aberto.
+- Regras: público só leitura do roteiro.
+- PNR/docs sensíveis fora das collections públicas.
+- Backup: `pb_data/` + offsite.
 
 ## Decisão registrada
 
-**v1 = Astro static + nginx.**  
-Qualquer backend só entra com requisito explícito de edição online multi-device.
+**Produção com edição = PocketBase + Astro estático.**  
+**Sem edição web = Astro SSG + nginx** (alternativa documentada).

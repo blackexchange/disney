@@ -11,3 +11,7 @@ dist/
 coverage/
 .vercel/
 .netlify/
+pb_data/
+content/private/
+app/dist/
+app/.astro/

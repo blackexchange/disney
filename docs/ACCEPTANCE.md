@@ -11,11 +11,12 @@
 
 ## Técnica
 
-- [ ] `astro build` gera só estáticos em `dist/`.
-- [ ] Nginx (ou Caddy) serve `dist/` sem Node.
-- [ ] Nenhum secret no git (`content/private` ignorado se existir).
-- [ ] README com `dev`, `build`, exemplo de deploy rsync.
-- [ ] Schema dos JSON documentado e validado no build (erro claro se Must &gt; 3).
+- [ ] `astro build` (em `app/`) gera estáticos.
+- [ ] Produção: PocketBase (SQLite) + front estático; admin para CRUD.
+- [ ] Alternativa sem edição: nginx só com `dist/`.
+- [ ] Nenhum secret no git (`content/private`, `pb_data` ignorados).
+- [ ] README com `dev` / `build`; docs/DATA-CRUD.md descreve cadastros.
+- [ ] Must ≤ 3 no Nível 1 (validar no seed/API).
 
 ## Fora (não bloquear v1)
 
