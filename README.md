@@ -1,10 +1,13 @@
-# Florida Family Trip Board
+# Disney — Board de viagem (Flórida)
 
 Board próprio de planejamento de viagem familiar (Miami + Orlando) com **duas camadas**: visão rápida do dia + detalhe sob demanda. Substitui Trello como roteiro no destino; Trello (opcional) fica só para tarefas pré-viagem.
 
+**Site (leitura):** https://blackexchange.github.io/disney/  
+Edição do conteúdo: commit no git → Actions → GitHub Pages.
+
 ## Status
 
-Spec + scaffold Astro em `app/`. Dados com cadastro/edição: **PocketBase + SQLite** (ver `docs/DATA-CRUD.md`).
+Spec + scaffold Astro em `app/`. Publicação estática no GitHub Pages (sem VPS).
 
 ## Documentos
 

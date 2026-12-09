@@ -6,10 +6,11 @@ export function getStaticPaths() {
   return days.map((d) => ({ params: { date: d.date } }));
 }
 
+const base = import.meta.env.BASE_URL;
 const { date } = Astro.params;
 const day = getDay(date!);
 if (!day) {
-  return Astro.redirect("/");
+  return Astro.redirect(base);
 }
 ---
 
@@ -22,7 +23,7 @@ if (!day) {
   <body>
     <main>
       <nav>
-        <a href="/">← Dias</a>
+        <a href={base}>← Dias</a>
       </nav>
       <article class={`day-card ${day.statusColor}`}>
         <h1>{day.title}</h1>
