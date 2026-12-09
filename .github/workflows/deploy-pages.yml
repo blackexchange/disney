@@ -1,8 +1,8 @@
-name: Deploy GitHub Pages
+# Espelho opcional — site oficial da família é o OpenBot (replace_site).
+# Disparo manual apenas; push em main NÃO publica Pages.
+name: Deploy GitHub Pages (opcional)
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -34,8 +34,10 @@ jobs:
       - name: Install
         run: npm ci
 
-      - name: Build
+      - name: Build (base /disney/)
         run: npm run build
+        env:
+          ASTRO_BASE: /disney/
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

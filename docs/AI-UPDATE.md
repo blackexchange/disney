@@ -2,16 +2,20 @@
 
 ## Onde está o projeto
 
-- **GitHub:** https://github.com/blackexchange/disney (renomeado de `florida-family-trip-board`)
-- **Pasta local:** `C:\Users\rodne\OpenBot\Shared\florida-family-trip-board`
+- **GitHub (fonte):** https://github.com/blackexchange/disney
+- **Pasta canônica:** `D:\Projetos\IA\disney`
+- **Cópia OpenBot Shared (para `replace_site`):** `C:\Users\rodne\OpenBot\Shared\florida-family-trip-board` — manter sincronizada com `disney`
 - **App Astro:** `app/`
 - **Fonte da verdade:** arquivos TypeScript estáticos em `app/src/data/` (não há CMS/admin no fluxo do agente)
-- **Sites publicados:**
-  - OpenBot: https://florida-familia-board-roteiro-familiar-miami-2udstmz456.openbot.site (`siteId` `5298607e-e5ee-4827-8730-ea299f4156e6`)
-  - GitHub Pages: https://blackexchange.github.io/disney/
-- **Build:**
-  - OpenBot: `cd app && ASTRO_BASE=/ npm run build` → `replace_site` com `app/dist`
-  - Pages: push em `main` (default `base` `/disney/` via Actions)
+
+## Publicação oficial (único site da família)
+
+- **URL:** https://florida-familia-board-roteiro-familiar-miami-2udstmz456.openbot.site
+- **siteId:** `5298607e-e5ee-4827-8730-ea299f4156e6`
+- **Build:** `cd app && npm run build` (base padrão `/`)
+- **Deploy:** OpenBot `replace_site` com `sourcePath` = `app/dist` e o `siteId` acima
+
+**Não** tratar GitHub Pages como destino oficial. Se existir espelho em `blackexchange.github.io/disney`, é opcional (`ASTRO_BASE=/disney/ npm run build`).
 
 ## Arquivos que se edita (conteúdo)
 
@@ -27,13 +31,11 @@ UI/páginas só se a estrutura mudar: `app/src/pages/*.astro`, `app/src/componen
 
 ## Fluxo oficial de publicação
 
-1. Editar o(s) arquivo(s) em `app/src/data/`
-2. Build:
-   - OpenBot: `cd app && ASTRO_BASE=/ npm run build`
-   - Só Pages: `cd app && npm run build` (base `/disney/`)
-3. OpenBot: `replace_site` com `sourcePath` = `app/dist` e o `siteId` acima
-4. Git: commit + push em `main` no repo `blackexchange/disney` (Actions publica Pages)
-5. Conferir a(s) URL(s) no ar
+1. Editar o(s) arquivo(s) em `D:\Projetos\IA\disney\app\src\data\` (ou Shared espelhado)
+2. `cd app && npm run build`
+3. OpenBot: `replace_site` (`siteId` acima, `sourcePath` = `app/dist`)
+4. Commit + push em `main` no repo `blackexchange/disney` (histórico/git; **não** é o host do site da família)
+5. Conferir a URL OpenBot no ar
 
 **Não** usar PocketBase/API para o agente editar no dia a dia — estático é o modo oficial (menos tokens, diff claro).
 
@@ -55,11 +57,12 @@ UI/páginas só se a estrutura mudar: `app/src/pages/*.astro`, `app/src/componen
 - Não inventar horários de voo — cruzar My Trips Copa / bilhete
 - Não republicar sem `npm run build` depois de mudar `data/`
 - Não apagar `docs/` de especificação sem pedido
+- Não apontar a família para github.io — site oficial é o OpenBot
 
 ## Checklist rápido pós-edição
 
 - [ ] Dados coerentes entre `days.ts` e `ops.ts` (mesmo voo/escala)
 - [ ] Links em `lists.ts` se houver URL nova
-- [ ] `npm run build` ok
-- [ ] `replace_site` ok e URL abre
-- [ ] Dia afetado conferido em `/day/YYYY-MM-DD/` e Ops se for voo/VIP
+- [ ] `npm run build` ok (base `/`)
+- [ ] `replace_site` ok e URL OpenBot abre
+- [ ] Dia afetado conferido em `/day/?d=YYYY-MM-DD` e Ops se for voo/VIP
