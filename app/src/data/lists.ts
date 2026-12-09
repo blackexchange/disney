@@ -110,7 +110,21 @@ export const links: LinkItem[] = [
     title: "Copa My Trips",
     url: "https://mytrips.copaair.com/",
     group: "Voos",
-    note: "PNR volta A4UBE5",
+    note: "Ida ASF0EZ · Volta A4UBE5",
+  },
+  {
+    id: "l2b",
+    title: "Copa Club (regras / Single-Visit)",
+    url: "https://www.copaair.com/pt-br/descubra-copa-airlines/experiencia-no-aeroporto/copa-club/",
+    group: "Voos",
+    note: "PTY escala ida 6h07 · ~USD 40–50/pax",
+  },
+  {
+    id: "l2c",
+    title: "The Lounge PTY T2",
+    url: "https://www.prioritypass.com/lounges/panama/tocumen-international/pty6-the-lounge",
+    group: "Voos",
+    note: "Day pass ~USD 38 · 24h",
   },
   {
     id: "l3",

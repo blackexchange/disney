@@ -15,9 +15,11 @@ Publicação OpenBot: build → `replace_site` com `app/dist` (site já publicad
 
 ## Editar
 
-1. Alterar `app/src/data/days.ts`, `ops.ts` ou `trip.ts`
+1. Alterar `app/src/data/days.ts`, `ops.ts`, `lists.ts`, `trip.ts` ou `weather.ts`
 2. `npm run build`
 3. Republicar `dist`
+
+**IAs:** seguir `docs/AI-UPDATE.md` (caminho dos arquivos + publish).
 
 ## Rotas
 

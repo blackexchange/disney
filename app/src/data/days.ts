@@ -32,33 +32,71 @@ export const days: Day[] = [
   {
     date: "2027-01-19",
     title: "Chegada Miami",
-    place: "SSA → MIA · Collins",
+    place: "SSA → PTY → MIA · Collins",
     city: "travel",
     statusColor: "red",
     hotelId: "miami",
     blocks: [
-      b("morning", "Madrugada", "01:30", ["Embarque SSA", "Dormir no voo longo"]),
-      b("afternoon", "Manhã/tarde", "11:26", ["Pouso MIA", "Alamo", "Hotel Collins"]),
-      b("evening", "Noite", "20:00", ["Jantar leve", "Dormir cedo FL"]),
+      b("morning", "Madrugada", "01:30", [
+        "CM753 SSA → PTY",
+        "Dormir no voo longo (~6h56)",
+      ]),
+      b("afternoon", "Escala PTY", "06:26", [
+        "Chegada 06:26 · saída CM485 12:33",
+        "Escala 6h07 — sala VIP ou descanso airside",
+      ]),
+      b("evening", "Tarde/noite MIA", "15:39", [
+        "CM485 pouso MIA 15:39",
+        "Alamo + Hotel Collins",
+      ]),
     ],
     must: [
       {
         id: "m1",
-        title: "Retirar carro Alamo",
+        title: "Escala PTY 6h07",
         blockId: "afternoon",
-        detail: "Na chegada MIA. Conferir seguro/tanque.",
+        detail:
+          "CM753 06:26 → CM485 12:33. Opções VIP: Copa Club T2 (Single-Visit ~USD 40–50/pax) ou The Lounge T2 (~USD 38; <12 costuma grátis). Sem VIP: food court. Ver Ops.",
       },
       {
         id: "m2",
+        title: "Retirar carro Alamo",
+        blockId: "evening",
+        detail: "Após pouso ~15:39. Conferir seguro/tanque.",
+      },
+      {
+        id: "m3",
         title: "Check-in Collins",
-        blockId: "afternoon",
-        detail: "Luz do sol + rotina Florida; café só se precisar.",
+        blockId: "evening",
+        detail: "Chegada tarde — jantar leve e dormir cedo FL.",
       },
     ],
-    optional: [],
-    logistics: ["Voo via PTY", "1 mala 23 kg ida"],
-    energy: ["Água no avião", "Banheiro antes de cada embarque"],
-    rainPlan: "Direto hotel",
+    optional: [
+      {
+        id: "o1",
+        title: "Copa Club T2 (portão ~208)",
+        blockId: "afternoon",
+        detail:
+          "Single-Visit até ~4h antes do CM485 (~08:33). Priority Pass até ~5h (~07:33).",
+      },
+      {
+        id: "o2",
+        title: "The Lounge T2 (área 204)",
+        blockId: "afternoon",
+        detail: "24h · day pass ~USD 38. Sair ~1h antes do embarque.",
+      },
+    ],
+    logistics: [
+      "ASF0EZ · CM753 + CM485",
+      "Economy Saver · 1 mala 23 kg",
+      "Sala VIP: ver Ops → Lounges PTY",
+    ],
+    energy: [
+      "Água no avião",
+      "Banheiro antes de cada embarque",
+      "Café leve em PTY se sem VIP",
+    ],
+    rainPlan: "Tudo indoor (aeroporto)",
   },
   {
     date: "2027-01-20",

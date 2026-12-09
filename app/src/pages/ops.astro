@@ -27,6 +27,35 @@ import { ops } from "../data/ops";
     ))
   }
 
+  <h3 class="section-title">Salas VIP · PTY (escala ida 6h07)</h3>
+  {
+    ops.lounges.map((lounge) => (
+      <article class="ops-card">
+        <h3>{lounge.name}</h3>
+        <p class="meta">
+          {lounge.where}
+          {lounge.hours !== "—" ? ` · ${lounge.hours}` : ""}
+        </p>
+        <div class="label">Melhor para</div>
+        <p>{lounge.bestFor}</p>
+        <div class="label">Acesso</div>
+        <ul>
+          {lounge.access.map((a) => (
+            <li>{a}</li>
+          ))}
+        </ul>
+        {lounge.note ? <p class="meta">{lounge.note}</p> : null}
+        {"url" in lounge && lounge.url ? (
+          <p>
+            <a href={lounge.url} target="_blank" rel="noopener">
+              Detalhes / regras
+            </a>
+          </p>
+        ) : null}
+      </article>
+    ))
+  }
+
   <h3 class="section-title">Hotéis</h3>
   {
     ops.hotels.map((h) => (

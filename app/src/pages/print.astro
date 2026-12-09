@@ -30,6 +30,21 @@ import { weatherFor, weatherLine, weatherIconLabel } from "../data/weather";
         ops.flights.map((f) => (
           <li>
             {f.label}: {f.summary} · {f.when}
+            <ul>
+              {f.legs.map((l) => (
+                <li>{l.text}</li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="label">Salas VIP PTY (ida)</div>
+    <ul>
+      {
+        ops.lounges.map((lounge) => (
+          <li>
+            {lounge.name}: {lounge.bestFor}
           </li>
         ))
       }
