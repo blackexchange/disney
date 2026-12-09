@@ -102,7 +102,7 @@ export const links: LinkItem[] = [
   {
     id: "l1",
     title: "Este board",
-    url: "https://florida-familia-board-roteiro-familiar-miami-2udstmz456.openbot.site/",
+    url: "https://blackexchange.github.io/disney/",
     group: "Viagem",
   },
   {

@@ -4,18 +4,17 @@
 
 - **GitHub (fonte):** https://github.com/blackexchange/disney
 - **Pasta canônica:** `D:\Projetos\IA\disney`
-- **Cópia OpenBot Shared (para `replace_site`):** `C:\Users\rodne\OpenBot\Shared\florida-family-trip-board` — manter sincronizada com `disney`
+- **Cópia OpenBot Shared (opcional):** `C:\Users\rodne\OpenBot\Shared\florida-family-trip-board`
 - **App Astro:** `app/`
 - **Fonte da verdade:** arquivos TypeScript estáticos em `app/src/data/` (não há CMS/admin no fluxo do agente)
 
-## Publicação oficial (único site da família)
+## Publicação oficial
 
-- **URL:** https://florida-familia-board-roteiro-familiar-miami-2udstmz456.openbot.site
-- **siteId:** `5298607e-e5ee-4827-8730-ea299f4156e6`
-- **Build:** `cd app && npm run build` (base padrão `/`)
-- **Deploy:** OpenBot `replace_site` com `sourcePath` = `app/dist` e o `siteId` acima
+- **URL:** https://blackexchange.github.io/disney/
+- **Build:** `cd app && npm run build` (base padrão `/disney/`)
+- **Deploy:** push em `main` → GitHub Actions (`Deploy GitHub Pages`)
 
-**Não** tratar GitHub Pages como destino oficial. Se existir espelho em `blackexchange.github.io/disney`, é opcional (`ASTRO_BASE=/disney/ npm run build`).
+OpenBot (`*.openbot.site`) é só espelho opcional (`ASTRO_BASE=/ npm run build` + `replace_site`).
 
 ## Arquivos que se edita (conteúdo)
 
@@ -31,13 +30,12 @@ UI/páginas só se a estrutura mudar: `app/src/pages/*.astro`, `app/src/componen
 
 ## Fluxo oficial de publicação
 
-1. Editar o(s) arquivo(s) em `D:\Projetos\IA\disney\app\src\data\` (ou Shared espelhado)
-2. `cd app && npm run build`
-3. OpenBot: `replace_site` (`siteId` acima, `sourcePath` = `app/dist`)
-4. Commit + push em `main` no repo `blackexchange/disney` (histórico/git; **não** é o host do site da família)
-5. Conferir a URL OpenBot no ar
+1. Editar o(s) arquivo(s) em `app/src/data/`
+2. `cd app && npm run build` (opcional local)
+3. Commit + push em `main` no repo `blackexchange/disney`
+4. Conferir https://blackexchange.github.io/disney/
 
-**Não** usar PocketBase/API para o agente editar no dia a dia — estático é o modo oficial (menos tokens, diff claro).
+**Não** usar PocketBase/API para o agente editar no dia a dia — estático é o modo oficial.
 
 ## Regras de conteúdo
 
@@ -55,14 +53,13 @@ UI/páginas só se a estrutura mudar: `app/src/pages/*.astro`, `app/src/componen
 
 - Não criar segundo “roteiro” paralelo (Trello ≠ fonte do board)
 - Não inventar horários de voo — cruzar My Trips Copa / bilhete
-- Não republicar sem `npm run build` depois de mudar `data/`
+- Não republicar sem build/Actions depois de mudar `data/`
 - Não apagar `docs/` de especificação sem pedido
-- Não apontar a família para github.io — site oficial é o OpenBot
 
 ## Checklist rápido pós-edição
 
 - [ ] Dados coerentes entre `days.ts` e `ops.ts` (mesmo voo/escala)
 - [ ] Links em `lists.ts` se houver URL nova
-- [ ] `npm run build` ok (base `/`)
-- [ ] `replace_site` ok e URL OpenBot abre
-- [ ] Dia afetado conferido em `/day/?d=YYYY-MM-DD` e Ops se for voo/VIP
+- [ ] Build/Actions ok
+- [ ] URL Pages abre
+- [ ] Dia afetado conferido em `/disney/day/?d=YYYY-MM-DD` e Ops se for voo/VIP
