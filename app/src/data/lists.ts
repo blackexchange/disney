@@ -54,13 +54,56 @@ export const shopping: { group: string; items: ListItem[] }[] = [
     ],
   },
   {
+    group: "Tênis (lista de desejo — eBay)",
+    items: [
+      {
+        id: "t1",
+        title: "Hoka Bondi 9 — Rodney, US 13 (Varsity Navy/White)",
+        where: "3JIGshoes · eBay",
+        priority: "must",
+        note: "US$165,31 total · no carrinho eBay (conta Lucileide) · pé 30,2 cm = 13.5 na tabela Hoka; 13 fica justo",
+      },
+      {
+        id: "t2",
+        title: "Hoka Bondi 9 — US 12.5 (Gray/Black)",
+        where: "NogutiBoutique · eBay",
+        priority: "nice",
+        note: "US$113,92 total · no carrinho eBay · 12.5 = pé 29,4 cm; menor que o 13",
+      },
+      {
+        id: "t3",
+        title: "New Balance 9060 — Lucileide, US men's 5 / women's 6.5",
+        where: "eBay",
+        priority: "must",
+        note: "Pé 23 cm · opções: Clearance Clan US$82,52 (confirmar código IV9060BK com o vendedor) · LuckyLuieLaces Great Plains US$85,12 · Akshoes US$94,94 · Templar US$104,19",
+        url: "https://www.ebay.com/itm/147333942545",
+      },
+      {
+        id: "t4",
+        title: "Brooks Ghost Max 3 — Rodney, US 14",
+        where: "KixRX · eBay",
+        priority: "nice",
+        note: "US$169,99 total · Brooks não tem 13.5; 14 é o certo p/ pé 30,2 cm",
+        url: "https://www.ebay.com/itm/307322203736",
+      },
+      {
+        id: "t5",
+        title: "Brooks Ghost Max 3 — Rodney, US 13",
+        where: "Sole Purpose Supply · eBay",
+        priority: "nice",
+        note: "US$139,95 total · 13 = pé 29,2 cm; fica justo",
+        url: "https://www.ebay.com/itm/127836739729",
+      },
+    ],
+  },
+  {
     group: "Volta",
     items: [
       {
         id: "s10",
         title: "Pré-pagar mala Copa (Basic)",
         priority: "must",
-        note: "Web Check-in ~72h antes",
+        note: "Compra abre 02/02 12:52 (Bahia) · R$398,53/pax · 23 kg",
         url: "https://www.copaair.com/",
       },
       { id: "s11", title: "Espaço mala mão 10 kg + pessoal", priority: "must" },
