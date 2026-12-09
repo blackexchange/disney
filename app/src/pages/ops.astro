@@ -1,0 +1,87 @@
+---
+import BaseLayout from "../components/BaseLayout.astro";
+import { ops } from "../data/ops";
+---
+
+<BaseLayout title="Ops — Flórida Família" active="ops" heading="Ops">
+  <h3 class="section-title">Voos</h3>
+  {
+    ops.flights.map((f) => (
+      <article class="ops-card">
+        <h3>
+          {f.label} · {f.when}
+        </h3>
+        <p class="meta">{f.summary}</p>
+        <ul>
+          {f.legs.map((l) => (
+            <li>{l.text}</li>
+          ))}
+        </ul>
+        <div class="label">Notas</div>
+        <ul>
+          {f.notes.map((n) => (
+            <li>{n}</li>
+          ))}
+        </ul>
+      </article>
+    ))
+  }
+
+  <h3 class="section-title">Salas VIP · PTY (escala ida 6h07)</h3>
+  {
+    ops.lounges.map((lounge) => (
+      <article class="ops-card">
+        <h3>{lounge.name}</h3>
+        <p class="meta">
+          {lounge.where}
+          {lounge.hours !== "—" ? ` · ${lounge.hours}` : ""}
+        </p>
+        <div class="label">Melhor para</div>
+        <p>{lounge.bestFor}</p>
+        <div class="label">Acesso</div>
+        <ul>
+          {lounge.access.map((a) => (
+            <li>{a}</li>
+          ))}
+        </ul>
+        {lounge.note ? <p class="meta">{lounge.note}</p> : null}
+        {"url" in lounge && lounge.url ? (
+          <p>
+            <a href={lounge.url} target="_blank" rel="noopener">
+              Detalhes / regras
+            </a>
+          </p>
+        ) : null}
+      </article>
+    ))
+  }
+
+  <h3 class="section-title">Hotéis</h3>
+  {
+    ops.hotels.map((h) => (
+      <article class="ops-card">
+        <h3>{h.name}</h3>
+        <p class="meta">
+          {h.city} · {h.checkIn} → {h.checkOut}
+        </p>
+      </article>
+    ))
+  }
+
+  <h3 class="section-title">Carro</h3>
+  <article class="ops-card">
+    <h3>{ops.car.provider}</h3>
+    <p class="meta">
+      {ops.car.pickup} · {ops.car.note}
+    </p>
+  </article>
+
+  <h3 class="section-title">Lembretes</h3>
+  <article class="ops-card">
+    <ul>
+      {ops.reminders.map((r) => (
+        <li>{r}</li>
+      ))}
+    </ul>
+  </article>
+</BaseLayout>

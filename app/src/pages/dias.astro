@@ -1,0 +1,35 @@
+---
+import BaseLayout from "../components/BaseLayout.astro";
+import WeatherBadge from "../components/WeatherBadge.astro";
+import { days } from "../data/days";
+import { formatDateBr } from "../data/trip";
+import { weatherFor } from "../data/weather";
+
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout title="Dias — Flórida Família" active="dias" heading="Dias">
+  <p class="meta">
+    Ícones = clima típico NOAA (sol / nuvem / chuva). Previsão do dia só perto da data.
+  </p>
+  <div class="day-list" style="margin-top: 0.75rem">
+    {
+      days.map((d) => {
+        const w = weatherFor(d.date, d.city);
+        return (
+          <a class="day-link" href={`${base}day/?d=${d.date}`}>
+            <i class={`strip ${d.statusColor}`} />
+            <div>
+              <strong>{d.title}</strong>
+              <div class="meta">
+                {formatDateBr(d.date)} · {d.place}
+              </div>
+              <WeatherBadge weather={w} compact />
+            </div>
+            <span class="chip">{d.city}</span>
+          </a>
+        );
+      })
+    }
+  </div>
+</BaseLayout>

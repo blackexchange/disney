@@ -1,0 +1,116 @@
+export const ops = {
+  flights: [
+    {
+      id: "out",
+      label: "Ida",
+      summary: "SSA → MIA (via PTY) · ASF0EZ / CDXUI5",
+      when: "19/01/2027",
+      legs: [
+        { text: "CM753 · SSA 01:30 → PTY 06:26 · 6h56" },
+        { text: "Escala PTY 6h07 · 06:26 → 12:33" },
+        { text: "CM485 · PTY 12:33 → MIA 15:39 · 3h06" },
+      ],
+      notes: [
+        "Economy Saver · 1 mala 23 kg",
+        "My Trips Copa confirma conexão 6h07 (não 1h50)",
+        "Dormir no voo longo SSA→PTY",
+        "Chegada MIA tarde — Alamo + hotel à tarde",
+      ],
+    },
+    {
+      id: "ret",
+      label: "Volta",
+      summary: "MCO → SSA (via PTY) · A4UBE5",
+      when: "05/02/2027",
+      legs: [
+        { text: "CM239 · MCO 10:52 → PTY 14:22" },
+        { text: "Escala PTY 1h12 · 14:22 → 15:34" },
+        { text: "CM752 · PTY 15:34 → SSA 00:30+1" },
+      ],
+      notes: [
+        "Economy Basic · 0 mala inclusa",
+        "Pré-pagar mala no Web Check-in (~72h)",
+        "Banheiro no 1º voo antes de PTY",
+        "Sem sala VIP na conexão curta",
+      ],
+    },
+  ],
+  lounges: [
+    {
+      id: "copa-club-t2",
+      name: "Copa Club — Terminal 2",
+      where: "PTY T2 · perto do portão 208 · 3º andar",
+      hours: "~05:30–22:15",
+      bestFor: "Escala ida 6h07 (chegar 06:26 · sair CM485 12:33)",
+      access: [
+        "Single-Visit Pass (só voo Copa): ~USD 40 (0–4h) / 50 (4–8h) + imposto · 1 pax; criança <2 grátis",
+        "Entrada Single-Visit: até ~4h antes do embarque (~08:33 no CM485)",
+        "Priority Pass / LoungeKey / Diners: até ~5h antes (~07:33); checar limite de convidados do cartão",
+        "Economy Saver sozinho: sem acesso grátis",
+      ],
+      note: "Família de 3: ~USD 120–150 + imposto se Single-Visit 4–8h. Confirmar preço no balcão/app no dia.",
+      url: "https://www.copaair.com/pt-br/descubra-copa-airlines/experiencia-no-aeroporto/copa-club/",
+    },
+    {
+      id: "the-lounge-t2",
+      name: "The Lounge — Terminal 2",
+      where: "PTY T2 · porta/área 204 · 3º andar (airside)",
+      hours: "24h",
+      bestFor: "Pagar na porta sem status; criança <12 costuma entrar grátis (confirmar)",
+      access: [
+        "Day pass walk-up ~USD 38/adulto (sujeito a espaço)",
+        "Priority Pass / LoungeKey / Diners",
+        "Permanência típica ~3–4h — planejar saída ~1h antes do CM485",
+      ],
+      note: "Boa alternativa se Copa Club estiver cheio ou Single-Visit indisponível.",
+      url: "https://www.prioritypass.com/lounges/panama/tocumen-international/pty6-the-lounge",
+    },
+    {
+      id: "sem-vip",
+      name: "Sem sala VIP",
+      where: "PTY airside (food court / bancos)",
+      hours: "—",
+      bestFor: "Economizar ~USD 38–50 por adulto",
+      access: [
+        "Banheiro + café após o CM753",
+        "Área de conexão até o portão do CM485",
+        "Não sair para a cidade — bagagem em conexão internacional",
+      ],
+      note: "Volta (1h12): ir direto ao portão — sem VIP.",
+    },
+  ],
+  hotels: [
+    {
+      id: "miami",
+      name: "Collins (Miami)",
+      checkIn: "19/01",
+      checkOut: "23/01",
+      city: "Miami Beach",
+    },
+    {
+      id: "orlando",
+      name: "Magic Moments",
+      checkIn: "23/01",
+      checkOut: "30/01",
+      city: "Orlando",
+    },
+    {
+      id: "universal",
+      name: "Endless Summer Surfside",
+      checkIn: "30/01",
+      checkOut: "05/02",
+      city: "Universal / Orlando",
+    },
+  ],
+  car: {
+    provider: "Alamo",
+    pickup: "MIA na chegada (~15:39+)",
+    note: "Já reservado · tarde do dia 19/01",
+  },
+  reminders: [
+    "Ida: escala PTY 6h07 — decidir Copa Club / The Lounge / sem VIP",
+    "Pré-pagar mala da volta no WCI Copa (~72h antes)",
+    "Documentos: passaportes + ESTA/visto se aplicável",
+    "Ingressos Disney + Universal já comprados",
+  ],
+};

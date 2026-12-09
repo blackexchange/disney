@@ -1,0 +1,121 @@
+---
+import BaseLayout from "../components/BaseLayout.astro";
+import { days } from "../data/days";
+import {
+  weatherFor,
+  weatherIconSvg,
+  weatherIconLabel,
+} from "../data/weather";
+
+const payload = days.map((d) => {
+  const w = weatherFor(d.date, d.city);
+  return {
+    ...d,
+    weather: {
+      ...w,
+      iconSvg: weatherIconSvg(w.icon, 40),
+      iconName: weatherIconLabel(w.icon),
+    },
+  };
+});
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout title="Dia — Flórida Família" active="dias" heading="Dia">
+  <script id="days-json" type="application/json" set:html={JSON.stringify(payload)} />
+  <script id="base-url" type="application/json" set:html={JSON.stringify(base)} />
+  <div id="day-root">
+    <p class="meta">Carregando…</p>
+  </div>
+</BaseLayout>
+
+<script>
+  const root = document.getElementById("day-root");
+  const raw = document.getElementById("days-json");
+  const baseRaw = document.getElementById("base-url");
+  if (root && raw) {
+    const days = JSON.parse(raw.textContent || "[]");
+    const base = JSON.parse(baseRaw?.textContent || '"/"');
+    const params = new URLSearchParams(location.search);
+    const date = params.get("d") || days[0]?.date;
+    const idx = days.findIndex((d) => d.date === date);
+    const day = days[idx];
+    const prev = days[idx - 1];
+    const next = days[idx + 1];
+
+    function fmt(iso) {
+      const [y, m, d] = iso.split("-").map(Number);
+      return new Date(y, m - 1, d).toLocaleDateString("pt-BR", {
+        weekday: "short",
+        day: "2-digit",
+        month: "short",
+      });
+    }
+
+    if (!day) {
+      root.innerHTML = `<p class="meta">Dia não encontrado. <a href="${base}dias/">Ver lista</a></p>`;
+    } else {
+      document.title = `${day.title} — ${day.date}`;
+      const w = day.weather;
+      const nav = `
+        <div class="quick-grid no-print" style="grid-template-columns:1fr 1fr;margin-top:0">
+          ${prev ? `<a class="quick-btn" href="${base}day/?d=${prev.date}">← Anterior<small>${prev.title}</small></a>` : "<span></span>"}
+          ${next ? `<a class="quick-btn" href="${base}day/?d=${next.date}">Próximo →<small>${next.title}</small></a>` : "<span></span>"}
+        </div>`;
+
+      const blocks = day.blocks
+        .map((block) => {
+          const mustHere = day.must.filter((m) => m.blockId === block.id);
+          const optHere = day.optional.filter((m) => m.blockId === block.id);
+          return `<section class="block">
+            <h3>${block.label} · ${block.startApprox}</h3>
+            <ul>${block.anchors.map((a) => `<li>${a}</li>`).join("")}</ul>
+            ${
+              mustHere.length
+                ? `<div class="label">Must</div><ul class="must">${mustHere
+                    .map(
+                      (m) =>
+                        `<li>${m.title}${
+                          m.detail
+                            ? `<details><summary>Detalhe</summary>${m.detail}</details>`
+                            : ""
+                        }</li>`,
+                    )
+                    .join("")}</ul>`
+                : ""
+            }
+            ${
+              optHere.length
+                ? `<div class="label">Se der</div><ul>${optHere.map((m) => `<li>${m.title}</li>`).join("")}</ul>`
+                : ""
+            }
+          </section>`;
+        })
+        .join("");
+
+      root.innerHTML = `${nav}
+        <article class="day-card ${day.statusColor}">
+          <h2>${day.title}</h2>
+          <p class="meta">${fmt(day.date)} · ${day.place}</p>
+          <div class="weather-box" role="note">
+            <div class="weather-row">
+              <span class="wx-ico wx-ico-lg" aria-label="${w.iconName}">${w.iconSvg}</span>
+              <div>
+                <div class="weather-main">${w.highC}° / ${w.lowC}°C</div>
+                <div class="weather-sub">${w.iconName} · ${w.label} · chuva ~${w.rainChancePct}%</div>
+              </div>
+            </div>
+            <div class="weather-tip">${w.tip}</div>
+            <div class="weather-src">Média climática ${w.source} (não é previsão do dia)</div>
+          </div>
+          ${blocks}
+          <div class="label">Logística</div>
+          <ul>${day.logistics.map((l) => `<li>${l}</li>`).join("")}</ul>
+          <div class="label">Energia</div>
+          <ul>${day.energy.map((e) => `<li>${e}</li>`).join("")}</ul>
+          <div class="label">Plano chuva</div>
+          <p>${day.rainPlan}</p>
+        </article>`;
+    }
+  }
+</script>

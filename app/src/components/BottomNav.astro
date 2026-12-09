@@ -1,0 +1,28 @@
+---
+interface Props {
+  active: "home" | "dias" | "listas" | "ops" | "print";
+}
+const { active } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+
+<nav class="bottom-nav" aria-label="Principal">
+  <div class="bottom-nav-inner">
+    <a class={`nav-item ${active === "home" ? "active" : ""}`} href={base}>
+      <span>⌂</span>
+      Home
+    </a>
+    <a class={`nav-item ${active === "dias" ? "active" : ""}`} href={`${base}dias/`}>
+      <span>▦</span>
+      Dias
+    </a>
+    <a class={`nav-item ${active === "listas" ? "active" : ""}`} href={`${base}listas/`}>
+      <span>✓</span>
+      Listas
+    </a>
+    <a class={`nav-item ${active === "ops" ? "active" : ""}`} href={`${base}ops/`}>
+      <span>✈</span>
+      Ops
+    </a>
+  </div>
+</nav>
