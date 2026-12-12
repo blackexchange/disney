@@ -3,7 +3,7 @@ export const ops = {
     {
       id: "out",
       label: "Ida",
-      summary: "SSA → MIA (via PTY) · ASF0EZ / CDXUI5",
+      summary: "SSA → MIA (via PTY)",
       when: "19/01/2027",
       legs: [
         { text: "CM753 · SSA 01:30 → PTY 06:26 · 6h56" },
@@ -20,7 +20,7 @@ export const ops = {
     {
       id: "ret",
       label: "Volta",
-      summary: "MCO → SSA (via PTY) · A4UBE5",
+      summary: "MCO → SSA (via PTY)",
       when: "05/02/2027",
       legs: [
         { text: "CM239 · MCO 10:52 → PTY 14:22" },
@@ -120,13 +120,13 @@ export const ops = {
   car: {
     provider: "Alamo",
     pickup: "MIA na chegada (~15:39+)",
-    note: "Já reservado · tarde do dia 19/01 · tanque cheio-cheio · devolver em MCO Terminal C, Garagem C nível C1 · SunPass Toll-by-Plate em andamento (ref. 1-17122703288): registrar a placa na retirada e remover na devolução · TollPass Alamo USD 4,95/dia (teto USD 30) se não registrar",
+    note: "Já reservado · tarde do dia 19/01 · tanque cheio-cheio · devolver em MCO Terminal C, Garagem C nível C1 · SunPass Toll-by-Plate em andamento: registrar a placa na retirada e remover na devolução · TollPass Alamo USD 4,95/dia (teto USD 30) se não registrar",
   },
   reminders: [
     "Ida: escala PTY 6h07 — decidir Copa Club / The Lounge / sem VIP",
     "Mala volta: compra abre 02/02 12:52 (Bahia) · R$398,53/pax",
     "Web check-in volta abre 04/02 12:52 (Bahia) · tentar assentos junto à Dominique",
-    "Alamo: registrar placa no SunPass na retirada (ref. 1-17122703288) e remover na devolução · tanque cheio-cheio",
+    "Alamo: registrar placa no SunPass na retirada e remover na devolução · tanque cheio-cheio",
     "PayByPhone: verificar telefone (Profile → Phone number) para lembretes de estacionamento",
     "Documentos: passaportes + ESTA/visto se aplicável",
     "Ingressos Disney + Universal já comprados",

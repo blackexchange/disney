@@ -42,8 +42,8 @@ UI/páginas só se a estrutura mudar: `app/src/pages/*.astro`, `app/src/componen
 - Idioma da UI e dos textos: **português (BR)**
 - Progressive disclosure: card do dia = próximo passo; detalhe em must/optional/ops
 - Voos oficiais atuais (não inventar):
-  - **Ida 19/01/2027** ASF0EZ: CM753 SSA 01:30 → PTY 06:26 + CM485 PTY 12:33 → MIA 15:39 · escala **6h07**
-  - **Volta 05–06/02/2027** A4UBE5: CM239 MCO 10:52 → PTY 14:22 + CM752 PTY 15:34 → SSA 00:30+1 · escala **1h12**
+  - **Ida 19/01/2027** CM753 SSA 01:30 → PTY 06:26 + CM485 PTY 12:33 → MIA 15:39 · escala **6h07**
+  - **Volta 05–06/02/2027** CM239 MCO 10:52 → PTY 14:22 + CM752 PTY 15:34 → SSA 00:30+1 · escala **1h12**
 - Pax: Rodney, Lucileide, Dominique (8)
 - Hotéis: Collins (19–23/01) · Magic Moments (23–30/01) · Endless Summer Surfside (30/01–05/02)
 - Salas VIP PTY (Ops): Copa Club T2 · The Lounge T2 · Sem VIP

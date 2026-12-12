@@ -62,7 +62,7 @@ export const days: Day[] = [
         id: "m2",
         title: "Retirar carro Alamo",
         blockId: "evening",
-        detail: "Após pouso ~15:39. Conferir seguro/tanque (cheio-cheio). Registrar a placa no SunPass (Toll-by-Plate, ref. 1-17122703288).",
+        detail: "Após pouso ~15:39. Conferir seguro/tanque (cheio-cheio). Registrar a placa no SunPass (Toll-by-Plate).",
       },
       {
         id: "m3",
@@ -87,7 +87,7 @@ export const days: Day[] = [
       },
     ],
     logistics: [
-      "ASF0EZ · CM753 + CM485",
+      "CM753 + CM485",
       "Economy Saver · 1 mala 23 kg",
       "Sala VIP: ver Ops → Lounges PTY",
     ],

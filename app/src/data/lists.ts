@@ -153,7 +153,6 @@ export const links: LinkItem[] = [
     title: "Copa My Trips",
     url: "https://mytrips.copaair.com/",
     group: "Voos",
-    note: "Ida ASF0EZ · Volta A4UBE5",
   },
   {
     id: "l2b",
@@ -180,7 +179,6 @@ export const links: LinkItem[] = [
     title: "Smiles",
     url: "https://www.smiles.com.br/",
     group: "Voos",
-    note: "Ida ASF0EZ / CDXUI5",
   },
   {
     id: "l5",
