@@ -58,10 +58,10 @@ export const shopping: { group: string; items: ListItem[] }[] = [
     items: [
       {
         id: "loja1",
-        title: "Foot Locker (liquidação)",
-        where: "Orlando Vineland Premium Outlets",
+        title: "Final Score by Foot Locker (liquidação)",
+        where: "8215 Vineland Ave, Orlando (ao lado do Vineland Premium Outlets)",
         priority: "nice",
-        note: "Loja de liquidação · até 70% nos tênis",
+        note: "Compre 1, leve o 2º com 75% off (estilos selecionados) · Rodney viu Hoka a US$84 lá · 2 pares = média ~US$52,50/par",
       },
     ],
   },
