@@ -54,6 +54,18 @@ export const shopping: { group: string; items: ListItem[] }[] = [
     ],
   },
   {
+    group: "Lojas para visitar",
+    items: [
+      {
+        id: "loja1",
+        title: "Foot Locker (liquidação)",
+        where: "Orlando Vineland Premium Outlets",
+        priority: "nice",
+        note: "Loja de liquidação · até 70% nos tênis",
+      },
+    ],
+  },
+  {
     group: "Tênis (lista de desejo — eBay)",
     items: [
       {
